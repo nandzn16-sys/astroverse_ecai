@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASTROVERSE - Belajar Astronomi</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#030712;color:white}
+.stars{position:fixed;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,white,transparent),radial-gradient(2px 2px at 70% 20%,white,transparent),radial-gradient(1px 1px at 40% 80%,white,transparent);opacity:.7;z-index:0}
+header{text-align:center;padding:50px 15px 20px;position:relative;z-index:2}
+header h1{font-size:40px;background:linear-gradient(90deg,#60a5fa,#a78bfa,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header p{color:#cbd5e1;margin-top:8px}
+.nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.nav button{background:#1e293b;color:white;border:1px solid #334155;padding:10px 16px;border-radius:20px;cursor:pointer}
+.nav button.active{background:#6366f1}
+.container{max-width:950px;margin:auto;padding:20px;position:relative;z-index:2}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:20px;border-radius:16px;margin-bottom:15px;backdrop-filter:blur(10px)}
+.planet-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:600px){.planet-grid{grid-template-columns:repeat(4,1fr)}}
+.planet{background:#111827;padding:12px;border-radius:14px;cursor:pointer;text-align:center;transition:.2s;overflow:hidden}
+.planet:hover{transform:scale(1.05);border:1px solid #6366f1}
+.planet img{width:100%;height:110px;object-fit:cover;border-radius:10px}
+.planet b{display:block;margin-top:8px}
+.orbit-box{height:280px;position:relative;background:radial-gradient(circle at center,#facc15 18px,transparent 20px);border:1px dashed #334155;border-radius:50%;overflow:hidden;margin:10px auto;max-width:280px}
+.orbit{position:absolute;border:1px solid rgba(255,255,255,.25);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);animation:spin linear infinite}
+.orbit span{position:absolute;top:-8px;left:50%;font-size:18px}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.o1{width:90px;height:90px;animation-duration:4s}.o2{width:140px;height:140px;animation-duration:7s}.o3{width:190px;height:190px;animation-duration:10s}.o4{width:240px;height:240px;animation-duration:14s}
+.galeri{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.galeri img{width:100%;height:150px;object-fit:cover;border-radius:12px}
+.quiz-btn{display:block;width:100%;padding:12px;margin:8px 0;background:#1e293b;color:white;border:none;border-radius:10px;cursor:pointer;text-align:left}
+.quiz-btn:hover{background:#6366f1}
+footer{text-align:center;padding:25px;color:#94a3b8;font-size:13px;position:relative;z-index:2}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<header>
+<h1>🌌 ASTROVERSE</h1>
+<p>Belajar Astronomi Jadi Seru, Gak Bikin Ngantuk</p>
+<div class="nav">
+<button class="active" onclick="show('home',this)">🏠 Home</button>
+<button onclick="show('tata',this)">🪐 Tata Surya</button>
+<button onclick="show('galaksi',this)">✨ Galaksi</button>
+<button onclick="show('planetx',this)">❓ Planet X</button>
+<button onclick="show('quiz',this)">🧠 Kuis</button>
+</div>
+</header>
+
+<div class="container">
+<div id="home">
+<div class="card"><h2>Selamat Datang, Penjelajah! 👋</h2><p style="margin-top:8px;color:#cbd5e1">Belajar planet, bintang, galaksi, sampai misteri Planet X. Klik menu di atas buat mulai jelajah.</p></div>
+<div class="card"><h3>🪐 Simulasi Orbit (Live)</h3><div class="orbit-box"><div class="orbit o1"><span>☿️</span></div><div class="orbit o2"><span>♀️</span></div><div class="orbit o3"><span>🌍</span></div><div class="orbit o4"><span>🔴</span></div></div><p style="text-align:center;color:#94a3b8;font-size:13px">Matahari di tengah, planet muter terus!</p></div>
+<div class="card"><h3>✨ Fakta Hari Ini</h3><p id="fakta" style="margin-top:8px">Ada hujan berlian di Neptunus & Uranus!</p><button onclick="gantiFakta()" style="margin-top:10px;padding:8px 15px;background:#6366f1;color:white;border:none;border-radius:8px;cursor:pointer">Fakta Lainnya →</button></div>
+</div>
+
+<div id="tata" style="display:none">
+<h2 style="margin-bottom:12px">🪐 Klik Planet Untuk Belajar</h2>
+<div class="planet-grid" id="planetGrid"></div>
+<div id="planetDetail" class="card" style="display:none"><img id="pImg" style="width:100%;height:200px;object-fit:cover;border-radius:12px"><h3 id="pNama" style="margin-top:10px"></h3><p id="pDesc" style="margin-top:8px;color:#cbd5e1"></p><p id="pData" style="margin-top:8px;color:#a5b4fc"></p></div>
+</div>
+
+<div id="galaksi" style="display:none">
+<div class="card"><h2>✨ Galaksi & Bintang</h2><p style="margin-top:8px;color:#cbd5e1">Galaksi Bima Sakti kita punya 100-400 MILIAR bintang! Matahari kita cuma salah satu titik kecil di dalamnya.</p></div>
+<div class="galeri">
+<img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800&q=80">
+<img src="https://images.unsplash.com/photo-1446776877081-df953a40e3a2?w=800&q=80">
+<img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=800&q=80">
+<img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80">
+</div>
+<div class="card" style="margin-top:15px"><h3>⭐ Jenis-Jenis Bintang</h3><p style="margin-top:8px;color:#cbd5e1"><b>1. Katai Merah:</b> Paling banyak, kecil & redup, hidupnya lama banget.<br><br><b>2. Bintang Seperti Matahari:</b> Bintang kuning, umur 10 miliar tahun.<br><br><b>3. Raksasa Biru:</b> Panas, besar, terang, tapi umurnya pendek.<br><br><b>4. Katai Putih:</b> Sisa bintang mati, padat banget, seukuran Bumi tapi massanya kayak Matahari.</p></div>
+<div class="card"><h3>🌌 Galaksi Tetangga Kita</h3><p style="margin-top:8px;color:#cbd5e1"><b>• Andromeda:</b> 2,5 juta tahun cahaya. Nanti bakal tabrakan sama Bima Sakti dalam 4,5 miliar tahun (santai aja).<br><br><b>• Awan Magellan:</b> Galaksi kecil yang ngorbitin Bima Sakti.<br><br><b>• Galaksi Triangulum:</b> Tetangga ketiga yang paling gede.</p></div>
+</div>
+
+<div id="planetx" style="display:none">
+<div class="card"><h2>❓ Misteri Planet X / Planet Sembilan</h2><p style="margin-top:10px;color:#cbd5e1">Planet X belum terbukti nyata dan masih hipotetis. Belum ada teleskop yang berhasil mengamatinya secara langsung.</p><p style="margin-top:10px;color:#cbd5e1">Keberadaannya baru diduga lewat pemodelan matematika dan pengaruh gravitasi di Tata Surya bagian luar.</p></div>
+<div class="card"><h3>🔍 Kenapa Diperkirakan Ada?</h3><p style="margin-top:8px;color:#cbd5e1"><b>1. Orbit Aneh:</b> Objek es di luar Neptunus punya lintasan lonjong, miring, dan berkelompok.<br><br><b>2. Tarikan Gravitasi:</b> Simulasi menunjukkan ada objek 5-10x massa Bumi, jauh di luar Pluto.<br><br><b>3. Masih Diperdebatkan:</b> Bisa jadi efek banyak benda kecil atau pemahaman gravitasi kita belum sempurna.</p></div>
+</div>
+
+<div id="quiz" style="display:none">
+<div class="card"><h2>🧠 Kuis Astronomi</h2><p id="soal" style="margin:15px 0;font-size:18px"></p><div id="jawaban"></div><p id="hasil" style="margin-top:10px;font-weight:bold"></p></div>
+</div>
+</div>
+<footer>ASTROVERSE © 2026 - Dibuat untuk Penjelajah Muda Indonesia 🇮🇩</footer>
+
+<script>
+const faktas=["Ada hujan berlian di Neptunus & Uranus!","Cahaya Matahari butuh 8 menit 20 detik ke Bumi.","Satu hari di Venus lebih lama dari satu tahunnya!","Kaki astronaut di Bulan masih ada karena tidak ada angin.","Lubang hitam bisa memperlambat waktu!","Galaksi Bima Sakti punya 100-400 miliar bintang!"];
+let fi=0;function gantiFakta(){fi=(fi+1)%faktas.length;document.getElementById('fakta').innerText=faktas[fi]}
+function show(id,btn){['home','tata','galaksi','planetx','quiz'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+const planets=[
+{n:"Merkurius",e:"☿️",img:"https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=800&q=80",d:"Planet terdekat Matahari. Siang 430°C, malam -180°C.",data:"0,39 AU | 88 hari"},
+{n:"Venus",e:"♀️",img:"https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?w=800&q=80",d:"Planet terpanas 465°C karena efek rumah kaca. Berputar terbalik.",data:"0,72 AU | 225 hari"},
+{n:"Bumi",e:"🌍",img:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80",d:"Satu-satunya planet dengan kehidupan. 71% lautan.",data:"1 AU | 365 hari"},
+{n:"Mars",e:"🔴",img:"https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=800&q=80",d:"Planet Merah. Punya gunung tertinggi Olympus Mons.",data:"1,52 AU | 687 hari"},
+{n:"Jupiter",e:"🟠",img:"https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=800&q=80",d:"Planet terbesar! Bisa muat 1.300 Bumi. Ada Badai Merah Raksasa.",data:"5,2 AU | 12 tahun"},
+{n:"Saturnus",e:"🪐",img:"https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=800&q=80",d:"Punya cincin es paling indah, lebar 280.000 km.",data:"9,5 AU | 29 tahun"},
+{n:"Uranus",e:"🔵",img:"https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=800&q=80",d:"Planet miring 98 derajat, kayak menggelinding.",data:"19,2 AU | 84 tahun"},
+{n:"Neptunus",e:"🔷",img:"https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=800&q=80",d:"Planet terjauh, anginnya 2.100 km/jam!",data:"30 AU | 165 tahun"},
+];
+document.getElementById('planetGrid').innerHTML=planets.map((p,i)=>`<div class="planet" onclick="detail(${i})"><img src="${p.img}"><b>${p.e} ${p.n}</b></div>`).join('');
+function detail(i){let p=planets[i];let d=document.getElementById('planetDetail');d.style.display='block';document.getElementById('pImg').src=p.img;document.getElementById('pNama').innerText=p.e+' '+p.n;document.getElementById('pDesc').innerText=p.d;document.getElementById('pData').innerText='Jarak & Tahun: '+p.data;d.scrollIntoView({behavior:'smooth'})}
+const kuis=[{q:"Planet terbesar di Tata Surya?",a:["Mars","Jupiter","Saturnus","Neptunus"],b:1},{q:"Galaksi kita namanya?",a:["Andromeda","Bima Sakti","Triangulum","Magellan"],b:1},{q:"Planet X diperkirakan massanya?",a:["1x Bumi","2x Bumi","5-10x Bumi","100x Bumi"],b:2},{q:"Planet terpanas?",a:["Merkurius","Venus","Mars","Jupiter"],b:1}];
+let qi=0,skor=0;
+function tampilKuis(){let k=kuis[qi];document.getElementById('soal').innerText=(qi+1)+'. '+k.q;document.getElementById('jawaban').innerHTML=k.a.map((j,i)=>`<button class="quiz-btn" onclick="cek(${i})">${j}</button>`).join('')}
+function cek(i){if(i===kuis[qi].b){skor++;document.getElementById('hasil').innerText='✅ BENAR! Skor: '+skor}else{document.getElementById('hasil').innerText='❌ Salah! Jawabannya: '+kuis[qi].a[kuis[qi].b]}setTimeout(()=>{qi++;if(qi<kuis.length){document.getElementById('hasil').innerText='';tampilKuis()}else{document.getElementById('soal').innerText='Selesai! Skor kamu: '+skor+' / '+kuis.length;document.getElementById('jawaban').innerHTML='<button class="quiz-btn" onclick="location.reload()">Ulangi Kuis</button>';document.getElementById('hasil').innerText=skor===4?'🏆 KAMU MASTER ASTRONOMI!':'Semangat, belajar lagi ya!'}},1200)}
+tampilKuis();
+</script>
+</body>
+</html>
